@@ -50,8 +50,14 @@ Ces fichiers de configuration se trouvent dans `src/configs` et permettent de co
 
 On génère aussi deux autres fichiers :
 
-- Le fichier `font-faces.css` contenant les définitions des typographies utilisées dans les _design tokens_
-- Le fichier `font-preloads.ts` contenant la liste des _preloads_ à injecter dans le HTML des applications pour que les glyphes des typographies soient téléchargés en premier
+- Le fichier `font-faces.css` contenant les définitions des typographies utilisées dans les _design tokens_. Il référence les fichiers de polices fournis avec le paquet (`lib/global/fonts/`), ce qui évite de charger les polices depuis un tiers (Google Fonts)
+- Le fichier `font-preloads.ts` qui exporte `fontFiles` (la liste des fichiers de polices) et `fontPreloads(getUrl)`, qui génère les _preloads_ à injecter dans le HTML des applications pour que les glyphes des typographies soient téléchargés en premier. `getUrl` renvoie l'URL à laquelle l'application sert un fichier de police (par exemple l'URL avec _hash_ émise par son _bundler_)
+
+### Polices
+
+Les fichiers de polices (Montserrat, sous-ensemble latin au format `woff2`, licence SIL OFL 1.1) sont versionnés dans `src/fonts/` avec le texte de la licence (`OFL.txt`), et copiés dans `lib/global/fonts/` par le _build_.
+
+Pour mettre à jour une police : remplacer le fichier dans `src/fonts/` (le nom du fichier est référencé par le token `fontFamily.<nom>.file` dans `src/tokens/global/typography/primitive.json`), puis lancer `yarn run build`.
 
 ## Structure des design tokens
 
